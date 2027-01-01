@@ -41,8 +41,6 @@ const unsigned kActPhoneAudio = 23;  // never 31: the start row's text model has
 const unsigned kActLargerText = 19;
 const unsigned kActKombiBox = 18;
 const unsigned kActClusterGuidance = 17;
-const unsigned kClusterGuidanceModel = 58;  // "Guidance on the cluster" checkbox
-const unsigned kClusterGuidanceBox = 76;    // that checkbox's row: hidden while kombi-off is there
 
 // ---- the entry button ----------------------------------------------------------------------------------------------
 const unsigned kEntryTextModel = 3;
@@ -63,6 +61,7 @@ const unsigned kUsbCableModel = 38;
 const unsigned kPhoneGpsModel = 44;    // "Use the phone's GPS" checkbox
 const unsigned kPhoneAudioModel = 46;  // "Android Auto sound (experimental)" checkbox
 const unsigned kLargerTextModel = 49;  // "Larger text and icons" checkbox
+const unsigned kGuidanceModel = 58;    // "Guidance on the cluster" checkbox
 const unsigned kKombiBoxModel = 56;    // "Arrows without navigation (exp.)" checkbox
 const unsigned kKeepLogsModel = 33;    // "Keep logs" checkbox
 const unsigned kCopyLogsModel = 42;    // the copy button's text, one of these:

@@ -242,8 +242,8 @@ by then. It is sent alone, after the cancel, for the rest of the Android Auto se
 whole route again. A refusal within those requests, or of the closed graph itself, still turns the arrows off until
 the next session, and a cluster that takes the whole route sees no change. The log's
 `graph: … request(s) FAILED at request N` line gives the number of the refused request. The
-exact OEM meaning of `0x26` remains unknown. If its refusals bother, `kombi-off` sends nothing to the cluster
-([maintenance](MAINTENANCE.md)).
+exact OEM meaning of `0x26` remains unknown. If its refusals bother, with the menu's *Guidance on the cluster*
+box unticked nothing is sent to the cluster ([maintenance](MAINTENANCE.md)).
 
 A G20 of software `202402191339` refuses the same request 18 with the same answer
 ([#415](https://github.com/Jiraiya43/EntryNav2-Android-Auto/issues/415)), and showed the arrows and the distance with
@@ -378,7 +378,7 @@ guidance with 0.13.0-rc.10 ([#101](https://github.com/Jiraiya43/EntryNav2-Androi
   their handles match `kombi-most-layout`, uses them again (`0x52/00` registered, nothing created). A killed service's
   arrow goes away by itself, and comes back about 15 s after Android Auto is started again. With the box unticked,
   nothing is sent to objects left there.
-- The `kombi-off` file also turns these arrows off.
+- Unticking the menu's *Guidance on the cluster* box also turns these arrows off.
 
 The service log's `[KombiMost]` lines say what happened: MOST registry, field sizes (read, late, refused), first
 picture sent without a refused call, refusals, and why no picture goes to the cluster when the six sizes are not given;

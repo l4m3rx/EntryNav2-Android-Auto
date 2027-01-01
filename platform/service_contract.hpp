@@ -18,9 +18,10 @@ constexpr char kService[] = "/opt/aa/entry-aad";
 
 // ---- settings and logs, on the data partition (kept across restarts) ----------------------------------------------
 constexpr char kDataDir[] = "/var/local/data/AA";
-constexpr char kAutostart[] = "/var/local/data/AA/autostart";         // present: Android Auto starts with iDrive
-constexpr char kMaintenance[] = "/var/local/data/AA/maintenance";     // present: the app and the service keep logs
-constexpr char kKombiOff[] = "/var/local/data/AA/kombi-off";          // present: nothing is sent to the cluster
+constexpr char kAutostart[] = "/var/local/data/AA/autostart";      // present: Android Auto starts with iDrive
+constexpr char kMaintenance[] = "/var/local/data/AA/maintenance";  // present: the app and the service keep logs
+// Present: nothing is sent to the cluster or the head-up display (the menu's "Guidance on the cluster" box, unticked).
+constexpr char kKombiOff[] = "/var/local/data/AA/kombi-off";
 constexpr char kKombiShown[] = "/var/local/data/AA/kombi-nav.shown";  // an arrow may be up; holds our instance's handle
 constexpr char kPhoneGps[] = "/var/local/data/AA/gps-telephone";      // present: the phone keeps its own GPS
 // Present: Android Auto draws its text and icons larger (the density told to the phone, core/display_plan.hpp).
@@ -35,8 +36,6 @@ constexpr char kKombiMostLayout[] = "/var/local/data/AA/kombi-most-layout";
 // Present: on an F-series car without BMW navigation, the service may create that cluster's guidance fields itself (the
 // menu's box, experimental, kombi_most.hpp).
 constexpr char kKombiMostCreate[] = "/var/local/data/AA/kombi-most-create";
-// Present: the menu's "Guidance on the cluster" box is unticked. Either this or kKombiOff turns the arrows off.
-constexpr char kKombiNavOff[] = "/var/local/data/AA/kombi-nav-off";
 // Present: Android Auto over a USB cable instead of wireless. Empty, or the one USB port to use ("1-1").
 constexpr char kUsb[] = "/var/local/data/AA/usb";
 // The id the phone files this car under, drawn by the service at its first start and kept (vehicle_id.hpp).

@@ -143,6 +143,10 @@ have no GPS antenna.
 If Android Auto's text and icons look small, on the 6.5" screen for instance, tick *Larger text and icons*: the phone
 then draws them larger.
 
+Android Auto's next turn also shows on the instrument cluster and the head-up display, in the
+[cars where that works](COMPATIBILITY.md). To keep them free of it, untick *Guidance on the cluster*: an arrow goes within
+a second, and comes back once the box is ticked again.
+
 The *Android Auto sound (experimental)* box, off by default, has the car play the phone's music and guidance itself, as
 it plays CarPlay's, instead of over Bluetooth. The sound then travels uncompressed over the same Wi-Fi as the picture
 (about 1.5 Mbit/s): leave it unticked if the wireless picture already lags. It also works in cars without BMW's CarPlay,
@@ -165,8 +169,8 @@ keeps the objects even so: if the handles match those kept in `kombi-most-layout
 them again rather than creating more. Tried on an F20 with the 6WA cluster, with three stop and start rounds
 ([#370](https://github.com/Jiraiya43/EntryNav2-Android-Auto/issues/370),
 [#381](https://github.com/Jiraiya43/EntryNav2-Android-Auto/pull/381)). After a cold iDrive start the first arrow can
-take up to about 35 s (the cluster's offer, then its answers, come late). The `kombi-off` file turns it off with the
-rest of the cluster guidance ([maintenance](MAINTENANCE.md)).
+take up to about 35 s (the cluster's offer, then its answers, come late). Unticking *Guidance on the cluster* turns
+it off with the rest of the cluster guidance.
 
 ## Updating
 

@@ -166,6 +166,7 @@ The car side of the Android Auto protocol, with nothing specific to BMW.
 | `tests/test_sdr_g20.cpp` | Bytes of the car's description sent to the phone, fixed |
 | `tests/test_session_phone.cpp` | Full session against a fake phone: every message sent, compared with a fixed capture; the session's time limits (silence and pings, TLS, keyframe) on a clock the test moves (`tests/session_clock.hpp`) |
 | `tests/test_wireless_phone.cpp` | Bluetooth exchange of the Wi-Fi, byte by byte, compared with a fixed capture |
+| `tests/test_app_guards.cpp` | The menu's boxes kept as files: *Guidance on the cluster* writes `kombi-off` when unticked and removes it when ticked, *Start automatically* the other way round |
 | `tests/test_kombi_golden.cpp` | Every frame sent to the cluster, byte by byte, compared with a fixed capture |
 | `tests/test_kombi_client.cpp`, `tests/test_kombi_nav.cpp` | Against a fake Ethernet cluster: connection, refusals, cancel, sessions, BMW navigation; the guidance instance asked for only without BMW navigation, its request byte by byte, its answers (refused, missing, cut short, oversized), its handle kept for the next run and replaced after a cluster restart |
 | `tests/test_kombi_display.cpp`, `tests/test_languages.py` | The roundabout exit's label in each language of the app's texts, English otherwise; short words in the letters of the app's texts, never cut on either cluster; the language line read and written; every language of the app with iDrive's number and a word decided |

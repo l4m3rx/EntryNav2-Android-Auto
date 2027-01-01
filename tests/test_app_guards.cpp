@@ -1,10 +1,9 @@
 // Copyright (c) 2026 Jiraiya43
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Tests the menu's boxes kept as files by hmiapp/app_guards.cpp: "Guidance on the cluster" (kombi-nav-off, there only
-// while the box is unticked; hidden while kombi-off is there) and, for comparison, "Start automatically" (autostart,
-// there while ticked).
-// The files live in /var/local/data/AA on the car: here the file calls are wrapped (--wrap) and sent to a temporary
-// folder instead.
+// The menu's boxes kept as files by hmiapp/app_guards.cpp: "Guidance on the cluster" (kombi-off, there only while the
+// box is unticked, the file the service reads) and, the other way round, "Start automatically" (autostart, there while
+// ticked). The files live in /var/local/data/AA on the car: here the file calls are wrapped (--wrap) and sent to a
+// temporary folder instead.
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -104,65 +103,35 @@ int main() {
     char dir[] = "/tmp/app-guardsXXXXXX";
     CHECK(mkdtemp(dir));
     g_dir = dir;
-    CHECK(mapped(evo::contract::kKombiNavOff) == g_dir + "/kombi-nav-off");  // the file the service reads
-    CHECK(mapped(evo::contract::kKombiOff) == g_dir + "/kombi-off");
+    CHECK(mapped(evo::contract::kKombiOff) == g_dir + "/kombi-off");  // the file the service reads
 
-    // On and shown by default: no file, the box ticked.
-    CHECK(clusterGuidanceOn());
-    CHECK(evo::app::clusterGuidanceShown());
-    CHECK(!there("kombi-nav-off") && !there("kombi-off"));
-
-    // Unticked: kombi-nav-off written, and kept (it is still there when read again, as at the next start of iDrive).
-    // The box stays in the menu, and kombi-off is not written.
+    // Ticked by default: no file.
+    CHECK(clusterGuidanceOn() && !there("kombi-off"));
+    // Unticked: the file is written, empty as `touch` leaves it, and is still there when read again (the next start of
+    // iDrive). Ticked: removed.
     toggleClusterGuidance();
+    CHECK(!clusterGuidanceOn() && there("kombi-off") && contents("kombi-off").empty());
+    toggleClusterGuidance();
+    CHECK(clusterGuidanceOn() && !there("kombi-off"));
+    // The file made over SSH is the same switch: the box shows it unticked, and ticking it removes the file.
+    touch("kombi-off");
     CHECK(!clusterGuidanceOn());
-    CHECK(there("kombi-nav-off"));
-    CHECK(contents("kombi-nav-off").empty());
-    CHECK(!there("kombi-off"));
-    CHECK(evo::app::clusterGuidanceShown());
+    toggleClusterGuidance();
+    CHECK(clusterGuidanceOn() && !there("kombi-off"));
 
-    // Ticked again: kombi-nav-off removed.
-    toggleClusterGuidance();
-    CHECK(clusterGuidanceOn());
-    CHECK(!there("kombi-nav-off"));
-
-    // kombi-off set over SSH: the box is hidden. Removing it shows the box again.
-    touch("kombi-off");
-    CHECK(!evo::app::clusterGuidanceShown());
-    CHECK(clusterGuidanceOn());
-    unlink((g_dir + "/kombi-off").c_str());
-    CHECK(evo::app::clusterGuidanceShown());
-
-    // The box's own file is independent of kombi-off: neither writes nor removes the other.
-    toggleClusterGuidance();
-    CHECK(!clusterGuidanceOn() && there("kombi-nav-off"));
-    touch("kombi-off");
-    CHECK(!evo::app::clusterGuidanceShown() && !clusterGuidanceOn() && there("kombi-nav-off"));
-    toggleClusterGuidance();
-    CHECK(clusterGuidanceOn() && !there("kombi-nav-off") && there("kombi-off"));
-    CHECK(!evo::app::clusterGuidanceShown());
-    toggleClusterGuidance();
-    CHECK(!clusterGuidanceOn() && there("kombi-nav-off") && there("kombi-off"));
-    unlink((g_dir + "/kombi-off").c_str());
-    CHECK(evo::app::clusterGuidanceShown() && !clusterGuidanceOn() && there("kombi-nav-off"));
-    toggleClusterGuidance();
-    CHECK(clusterGuidanceOn() && !there("kombi-nav-off"));
-
-    // The other boxes are left alone.
+    // Neither box touches the other's file.
     CHECK(!autostartOn());
     toggleAutostart();
-    CHECK(autostartOn() && there("autostart") && !there("kombi-nav-off"));
+    CHECK(autostartOn() && there("autostart") && clusterGuidanceOn());
     toggleClusterGuidance();
-    CHECK(!clusterGuidanceOn() && there("kombi-nav-off") && autostartOn());
-    toggleClusterGuidance();
-    CHECK(clusterGuidanceOn() && autostartOn());
+    CHECK(!clusterGuidanceOn() && autostartOn());
+    toggleAutostart();
+    CHECK(!autostartOn() && !there("autostart") && !clusterGuidanceOn());
 
-    unlink((g_dir + "/autostart").c_str());
+    unlink((g_dir + "/kombi-off").c_str());
     rmdir(dir);
     puts(
-        "PASS app guards: guidance on the cluster on by default, unticked writes kombi-nav-off, ticked removes it, "
-        "kept "
-        "across reads, independent of kombi-off, hidden while kombi-off is there and shown otherwise, autostart "
-        "untouched");
+        "PASS app guards: guidance on the cluster on by default, kombi-off written when unticked and removed when "
+        "ticked, whoever made it; start automatically the other way round");
     return 0;
 }
